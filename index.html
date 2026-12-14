@@ -34,6 +34,9 @@
     <select id="status" aria-label="Status"><option value="open">In progress</option><option value="done">Given to QS</option><option value="all">All</option></select>
     <select id="who" aria-label="Person responsible"></select>
   </div>
+  <div class="filters">
+    <select id="sort" aria-label="Sort list"><option value="new">Newest received first</option><option value="old">Oldest received first</option><option value="qup">Q-number: low to high</option><option value="qdown">Q-number: high to low</option></select>
+  </div>
   <p id="count" class="muted"></p>
   <ul id="list"></ul>
   <button id="addBtn" class="primary fab">+ New</button>

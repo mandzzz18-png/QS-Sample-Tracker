@@ -152,6 +152,15 @@ function sheetStore(url) {
 // ---------- screen ----------
 const people = () => [...new Set([...team, ...rows.map(r => r.person)].filter(Boolean))];
 
+// Sorted as chosen; entries with that field empty stay at the bottom
+function bySort(a, b) {
+  const mode = $('sort').value;
+  const key = mode.startsWith('q') ? 'q' : 'received';
+  if (!a[key] || !b[key]) return !a[key] - !b[key];
+  const order = String(a[key]).localeCompare(String(b[key]), undefined, { numeric: true, sensitivity: 'base' });
+  return mode === 'old' || mode === 'qup' ? order : -order;
+}
+
 function render() {
   const who = $('who').value;
   $('who').replaceChildren(new Option('Everyone', ''), ...people().map(p => new Option(p, p)));
@@ -163,7 +172,7 @@ function render() {
     (status === 'all' || (status === 'done') === !!r.given) &&
     (!$('who').value || r.person === $('who').value) &&
     `${r.q} ${r.min} ${r.name}`.toLowerCase().includes(term))
-    .sort((a, b) => (a.received || '9').localeCompare(b.received || '9'));
+    .sort(bySort);
 
   $('count').textContent = shown.length
     ? `${shown.length} project(s), ${shown.reduce((n, r) => n + (Number(r.count) || 0), 0)} sample(s)`
@@ -232,6 +241,8 @@ $('delBtn').onclick = () => {
 $('cancelBtn').onclick = () => $('editor').close();
 $('addBtn').onclick = () => openEditor();
 $('search').oninput = $('status').onchange = $('who').onchange = render;
+try { $('sort').value = localStorage.getItem('sort') || 'new'; } catch {}
+$('sort').onchange = () => { try { localStorage.setItem('sort', $('sort').value); } catch {} render(); };
 
 $('teamBtn').onclick = () => { $('teamNames').value = team.join('\n'); $('teamDlg').showModal(); };
 $('teamCancel').onclick = () => $('teamDlg').close();
@@ -250,7 +261,7 @@ $('exportBtn').onclick = async () => {
   catch { return alert('Connect to the internet to export.'); }
   const cols = FIELDS.map(f => f[1]);
   cols.splice(cols.indexOf('Comments'), 0, 'Days to complete samples');
-  const data = rows.map(r => {
+  const data = [...rows].sort(bySort).map(r => {
     const o = Object.fromEntries(FIELDS.map(([k, label, type]) =>
       [label, type === 'number' && r[k] ? Number(r[k]) : r[k] || '']));
     o['Days to complete samples'] = r.given ? days(r) ?? '' : '';
