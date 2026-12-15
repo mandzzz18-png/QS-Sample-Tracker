@@ -1,5 +1,5 @@
 // Network first, cached copy when offline
-const CACHE = 'samples-v2';
+const CACHE = 'samples-v3';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);

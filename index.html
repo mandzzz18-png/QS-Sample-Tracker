@@ -12,11 +12,7 @@
 <body>
 <header>
   <h1>Sample Tracker</h1>
-  <div class="actions">
-    <button id="exportBtn" class="ghost">Export</button>
-    <button id="teamBtn" class="ghost">Team</button>
-    <button id="outBtn" class="ghost" hidden>Sign out</button>
-  </div>
+  <button id="menuBtn" class="ghost">Menu</button>
 </header>
 <div id="banner" hidden></div>
 
@@ -30,17 +26,29 @@
 
 <main id="app" hidden>
   <input type="search" id="search" placeholder="Search Q-number, Min number, project">
-  <div class="filters">
-    <select id="status" aria-label="Status"><option value="open">In progress</option><option value="done">Given to QS</option><option value="all">All</option></select>
-    <select id="who" aria-label="Person responsible"></select>
+  <div class="tabs" id="tabs">
+    <button type="button" data-v="open" class="on">In progress</button>
+    <button type="button" data-v="done">Given to QS</button>
+    <button type="button" data-v="all">All</button>
   </div>
   <div class="filters">
-    <select id="sort" aria-label="Sort list"><option value="new">Newest received first</option><option value="old">Oldest received first</option><option value="qup">Q-number: low to high</option><option value="qdown">Q-number: high to low</option></select>
+    <select id="who" aria-label="Person responsible"></select>
+    <select id="sort" aria-label="Sort list"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="qup">Q-number ↑</option><option value="qdown">Q-number ↓</option></select>
   </div>
   <p id="count" class="muted"></p>
   <ul id="list"></ul>
   <button id="addBtn" class="primary fab">+ New</button>
 </main>
+
+<dialog id="menuDlg">
+  <div class="menu">
+    <button type="button" id="closedBtn">Closed days</button>
+    <button type="button" id="teamBtn">Team</button>
+    <button type="button" id="exportBtn">Export to Excel</button>
+    <button type="button" id="outBtn" hidden>Sign out</button>
+    <button type="button" id="menuClose">Close</button>
+  </div>
+</dialog>
 
 <dialog id="editor">
   <form id="form">
@@ -60,6 +68,25 @@
     <h2>Team</h2>
     <label>One name per line<textarea id="teamNames" rows="5"></textarea></label>
     <div class="buttons"><button type="button" id="teamCancel">Cancel</button><button class="primary">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="closedDlg">
+  <form id="closedForm">
+    <h2>Closed days</h2>
+    <p class="muted">Weekends and South African public holidays are skipped automatically. Add any other days the company is closed, such as a year-end shutdown.</p>
+    <div class="pair">
+      <label>From<input type="date" id="closedFrom" required></label>
+      <label>To (optional)<input type="date" id="closedTo"></label>
+    </div>
+    <label>Reason (optional)<input type="text" id="closedWhy" placeholder="e.g. Year-end shutdown"></label>
+    <button class="primary wide">Add closed days</button>
+    <ul id="closedList" class="plain"></ul>
+    <details>
+      <summary>Public holidays already skipped</summary>
+      <ul id="holList" class="plain"></ul>
+    </details>
+    <div class="buttons"><button type="button" id="closedDone">Done</button></div>
   </form>
 </dialog>
 

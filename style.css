@@ -3,32 +3,52 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
-header{position:sticky;top:0;z-index:2;background:var(--brand);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;gap:8px}
+header{position:sticky;top:0;z-index:2;background:var(--brand);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;gap:8px}
 h1{font-size:1.1rem;margin:0;white-space:nowrap}h2{font-size:1.15rem;margin:0 0 12px}
-.actions{display:flex;gap:6px}
 button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:9px 12px;min-width:0}
 input,select,textarea{width:100%}
 button{cursor:pointer}
 .primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-.ghost{background:transparent;border-color:#ffffff55;color:#fff;padding:5px 9px;font-size:.9rem}
-.danger{color:var(--bad);margin-right:auto}
-main,#login{max-width:720px;margin:0 auto;padding:12px 12px 90px}
-#banner{background:#fde68a;color:#422006;padding:8px 12px;font-size:.9rem;text-align:center}
+.ghost{background:transparent;border-color:#ffffff55;color:#fff;padding:5px 12px;font-size:.9rem}
+.danger{color:var(--bad)}
+.buttons .danger{margin-right:auto}
+.wide{width:100%}
+main,#login{max-width:720px;margin:0 auto;padding:10px 12px 90px}
+#banner{background:#fde68a;color:#422006;padding:6px 12px;font-size:.85rem;text-align:center}
 label{display:block;margin-bottom:10px;font-size:.85rem;color:var(--muted)}
 label input,label select,label textarea{display:block;margin-top:3px;font-size:1rem;color:var(--ink)}
 .filters{display:flex;gap:8px;margin-top:8px}
+.tabs{display:flex;margin-top:8px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.tabs button{flex:1;border:0;border-radius:0;background:none;padding:8px 4px;font-size:.9rem;color:var(--muted)}
+.tabs button+button{border-left:1px solid var(--line)}
+.tabs .on{background:var(--accent);color:#fff;font-weight:600}
 .muted{color:var(--muted);font-size:.85rem}
+#count{margin:8px 2px}
 .error{color:var(--bad)}
 ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-li button{width:100%;text-align:left;padding:12px}
+#list li{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#list .card{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:0;background:none}
+#list .next{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--accent);font-weight:600;font-size:.9rem;padding:8px 12px}
 .top{display:flex;justify-content:space-between;gap:8px;font-weight:600}
-.pill{font-size:.75rem;font-weight:600;border-radius:99px;padding:2px 8px;border:1px solid var(--line);white-space:nowrap;height:max-content}
+.pill{font-size:.72rem;font-weight:600;border-radius:99px;padding:2px 8px;border:1px solid var(--line);white-space:nowrap;height:max-content;color:var(--muted)}
 .bar{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:8px}
-.bar i{height:6px;border-radius:3px;background:var(--line)}.bar i.on{background:var(--accent)}
+.bar i{height:5px;border-radius:3px;background:var(--line)}.bar i.on{background:var(--accent)}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));border-radius:99px;padding:14px 22px;box-shadow:0 4px 14px #0004}
 dialog{border:0;border-radius:14px;background:var(--card);color:var(--ink);width:min(480px,94vw);max-height:92dvh;padding:16px}
 dialog::backdrop{background:#0008}
-.date{display:flex;gap:8px;align-items:flex-end;margin-bottom:10px}
-.date label{flex:1;margin:0}
-.days{font-weight:600}
+.menu{display:grid;gap:8px}
+.menu button{text-align:left;padding:12px}
+#fields{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+#fields .wide,#fields .date{grid-column:1/-1}
+.date{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.date label{flex:1;margin:0;font-size:.9rem;color:var(--ink)}
+.date input{width:9.5rem}
+.date button{padding:8px 10px;font-size:.85rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.days{font-weight:600;margin:4px 0}
+.plain{margin:12px 0;gap:6px}
+.plain li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;border-bottom:1px solid var(--line);padding-bottom:6px}
+.plain button{padding:4px 10px;font-size:.85rem}
+details{margin-top:8px;font-size:.9rem;color:var(--muted)}
+summary{cursor:pointer}
 .buttons{display:flex;gap:8px;justify-content:flex-end;position:sticky;bottom:-16px;background:var(--card);padding:10px 0}
