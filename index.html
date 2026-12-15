@@ -7,7 +7,7 @@
 <title>Sample Tracker</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header>
@@ -15,6 +15,14 @@
   <button id="menuBtn" class="ghost">Menu</button>
 </header>
 <div id="banner" hidden></div>
+<script>
+addEventListener('error', e => {
+  const b = document.getElementById('banner');
+  b.textContent = e.message ? 'Error: ' + e.message + ' (' + String(e.filename).split('/').pop() + ':' + e.lineno + ')'
+    : 'Could not load ' + ((e.target && (e.target.src || e.target.href)) || 'a file');
+  b.hidden = false;
+}, true);
+</script>
 
 <form id="login" hidden>
   <h2>Sign in</h2>
@@ -91,6 +99,6 @@
 </dialog>
 
 <script src="config.js"></script>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>
